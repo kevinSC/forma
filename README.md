@@ -1,46 +1,66 @@
 # Forma
 
-Biblioteca local de React y TypeScript. En el playground podés probar `Button`, `Switch`, `Checkbox` y `Disclosure`, cambiar texto, tamaño y color, y copiar el JSX que corresponde a la vista previa.
+An interactive React and TypeScript component library. Choose a component,
+edit its properties and copy the JSX that matches the preview.
 
-## Ejecutar el sitio
+## Run locally
 
-Entorno verificado: Linux x64, Node 22.23 y npm 10. La instalación sin red requiere los paquetes del lockfile en la caché local de npm.
+Use Node.js 22.13+ (22.x) and npm 10 on Linux x64 with glibc.
+Add `--offline` to `npm ci` only if the packages are cached.
 
 ```sh
-npm ci --offline --ignore-scripts --no-audit --no-fund
+npm ci --ignore-scripts --no-audit --no-fund
 npm run build
+npm test
 npm run preview
 ```
 
-Abrí **http://127.0.0.1:5177/**. El build comprueba los tipos y genera `dist/` con HTML, JS y CSS locales. Para desarrollo, usá `npm run dev` en lugar de `preview`.
+Open http://127.0.0.1:5177/. Stop the preview with Ctrl+C. Use `npm run dev`
+for live development instead of the production preview.
 
-## Probar
+## Test the playground
 
-Dejá libre el puerto 5177. Después del build, `npm test` levanta y cierra su propia vista previa de `dist/`. Usa Chromium local (Chrome Headless Shell en la caché de Playwright de Linux o `chromium` en el PATH). Podés indicar otro ejecutable con `CHROME_BIN`.
+Leave port 5177 available. After building, `npm test` renders the initial
+view and tests the production site in Chromium. Set `CHROME_BIN` if Chromium
+is not on the PATH or available in the local Playwright cache.
 
-```sh
-SCREENSHOTS=1 npm test
-```
+`SCREENSHOTS=1 npm test` saves `test-results/desktop.png` and
+`test-results/mobile.png`. The tests cover keyboard input, property changes,
+empty text, JSX output, reset and mobile layout. Clipboard writes are simulated.
+These checks do not replace screen reader testing.
 
-Las capturas quedan en `test-results/desktop.png` y `test-results/mobile.png`. Las pruebas cubren activación por teclado, cambios de propiedades, texto vacío, JSX, restablecimiento y ancho móvil. Simulan la escritura al portapapeles sin tocar el del sistema. No sustituyen una revisión con lector de pantalla.
+## Use a component
 
-## Usar los componentes
-
-Desde un archivo dentro de `src/`, importá los componentes de `./components`; el módulo incluye sus estilos. El JSX del playground es un ejemplo de uso, no un paquete publicado.
+Import from `./components` inside `src/`. The module includes the styles;
+the preview code is a usage example, not a published package.
 
 ```tsx
 import { Button, Checkbox, Disclosure, Switch } from './components'
 
 export function Demo() {
   return <>
-    <Button label="Continuar" tone="blue" onClick={() => console.log('Activado')} />
-    <Switch label="Modo lectura" />
-    <Checkbox label="Mostrar guías" size="lg" />
-    <Disclosure label="Ayuda">Usá Tab para recorrer los controles.</Disclosure>
+    <Button label="Continue" tone="blue" onClick={() => console.log('Activated')} />
+    <Switch label="Reading mode" />
+    <Checkbox label="Show guides" size="lg" />
+    <Disclosure label="Help">Use Tab to move between controls.</Disclosure>
   </>
 }
 ```
 
-Usá una etiqueta no vacía. `size` admite `sm`, `md` y `lg`; `tone`, `orange`, `blue` y `green`. Todos salvo `Disclosure` admiten `disabled`. El fondo claro u oscuro pertenece solo a la vista previa.
+Provide a nonempty label. Sizes are `sm`, `md` and `lg`; tones are `orange`,
+`blue` and `green`. All components except `Disclosure` accept `disabled`.
+The light and dark backgrounds only affect the preview.
 
-Con **Tab** recorrés los controles; con **Enter** activás botones o desplegás detalles, con **Espacio** cambiás las casillas e interruptores y con las **flechas** elegís tamaño y color. Cambiar de componente o restablecer vuelve a los valores iniciales.
+Use Tab to navigate, Enter for buttons and details, Space for checkboxes and
+switches, and arrow keys for size and color. Switching components or pressing
+reset restores the defaults.
+
+## Deploy from GitHub
+
+Connect `forma` to [Amplify Hosting](https://docs.aws.amazon.com/amplify/latest/userguide/setting-up-GitHub-access.html).
+Grant the GitHub App access only to the selected repository, choose `main`,
+use the repository root and an Amazon Linux 2023 image with Node.js 22.13+ (22.x).
+Keep automatic builds enabled and choose **Save and deploy** for the first build.
+
+After setup, each push to `main` runs `amplify.yml`: a clean install, the browser-free render test
+and a production build. Only `dist/` is published. Run the full Chromium suite locally before pushing.

@@ -5,10 +5,10 @@ import { Button, Checkbox, Disclosure, Switch, type Props } from './components'
 import './style.css'
 
 const catalog = {
-  Button: { icon: MousePointer2, label: 'Continuar' },
-  Switch: { icon: ToggleRight, label: 'Modo lectura' },
-  Checkbox: { icon: SquareCheck, label: 'Mostrar guías' },
-  Disclosure: { icon: ListCollapse, label: '¿Qué es Forma?' },
+  Button: { title: 'Botón', icon: MousePointer2, label: 'Continuar' },
+  Switch: { title: 'Interruptor', icon: ToggleRight, label: 'Modo lectura' },
+  Checkbox: { title: 'Casilla', icon: SquareCheck, label: 'Mostrar guías' },
+  Disclosure: { title: 'Desplegable', icon: ListCollapse, label: '¿Qué es Forma?' },
 }
 type Name = keyof typeof catalog
 const description = 'Una biblioteca de componentes accesibles para React.'
@@ -19,7 +19,7 @@ function Snippet({ name, props }: { name: Name; props: Props }) {
   const [feedback, setFeedback] = useState('')
   const attrs = Object.entries(props).filter(([, value]) => value)
     .map(([key, value]) => value === true ? key : `${key}={${JSON.stringify(value)}}`)
-  if (name === 'Button') attrs.push('onClick={() => console.log("Activado")}')
+  if (name === 'Button') attrs.push('onClick={() => console.log("Activated")}')
   const end = name === 'Disclosure' ? `>\n  ${description}\n</Disclosure>` : '/>'
   const code = `<${name}\n  ${attrs.join('\n  ')}\n${end}`
   async function copy() {
@@ -27,7 +27,7 @@ function Snippet({ name, props }: { name: Name; props: Props }) {
       await navigator.clipboard.writeText(code)
       setFeedback('Copiado')
     } catch {
-      setFeedback('Seleccioná el código para copiarlo')
+      setFeedback('Selecciona el código para copiarlo')
     }
   }
   return <section className="code">
@@ -94,17 +94,17 @@ function Editor({ name }: { name: Name }) {
   </div>
 }
 
-function App() {
+export function App() {
   const [name, setName] = useState<Name>('Button')
   return <>
     <header><div><strong><i aria-hidden />Forma</strong><span>Biblioteca React</span></div></header>
     <main>
-      <h1>Playground<b>.</b></h1>
-      <p>Elegí un componente y modificá sus propiedades en vivo.</p>
+      <h1>Componentes<b>.</b></h1>
+      <p>Elige un componente y modifica sus propiedades en tiempo real.</p>
       <div className="picker" role="group" aria-label="Componentes">
         {(Object.keys(catalog) as Name[]).map(key => {
           const Icon = catalog[key].icon
-          return <button key={key} aria-pressed={name === key} onClick={() => setName(key)}><Icon />{key}</button>
+          return <button key={key} aria-pressed={name === key} onClick={() => setName(key)}><Icon />{catalog[key].title}</button>
         })}
       </div>
       <Editor key={name} name={name} />
@@ -112,4 +112,4 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+if (!import.meta.env.SSR) createRoot(document.getElementById('root')!).render(<App />)
