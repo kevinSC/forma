@@ -1,0 +1,73 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f7f7f4; color: #22231f; font: 16px/1.5 system-ui, sans-serif }
+main, header > div { width: min(1100px, 92%); margin: auto }
+header { border-bottom: 1px solid #deded8 }
+header > div, .bar, .disabled { display: flex; justify-content: space-between; align-items: center }
+header > div { height: 76px; color: #60615c; font-size: .875rem }
+strong { display: flex; align-items: center; gap: 10px; color: #1c1d19; font-size: 1.6rem; letter-spacing: -.06em }
+i { width: 29px; height: 30px; background: #ed5420; clip-path: polygon(0 0,100% 0,80% 30%,0 30%,0 36%,76% 36%,56% 66%,26% 66%,26% 100%,0 100%) }
+main { padding: clamp(30px, 4vw, 60px) 0 }
+h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -.065em }
+b { color: #ed5420 }
+p { color: #60615c; margin: 12px 0 30px }
+button, input { font: inherit; color: inherit }
+button, h2 { display: flex; align-items: center; justify-content: center; gap: 9px; font-size: .94rem; font-weight: 600; margin: 0 }
+button { cursor: pointer; min-height: 44px; border: 0; background: none; border-radius: 9px }
+button:hover { background: #0000000a }
+:focus-visible, label:has(input[type=radio]:focus-visible) { outline: 3px solid #416de6; outline-offset: 3px }
+svg { width: 18px; height: 18px }
+.forma svg { width: 1.2em; height: 1.2em }
+.picker { display: flex; gap: 8px; margin-bottom: 20px }
+.picker button { padding: 0 18px; border: 1px solid #d9d9d3; background: white }
+.picker button:hover { border-color: #777 }
+.picker [aria-pressed=true] { background: #22231f; border-color: #22231f; color: white }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px }
+section { border: 1px solid #deded8; background: white; border-radius: 16px; box-shadow: 0 2px 4px #25251e06; min-width: 0 }
+.bar { min-height: 60px; border-bottom: 1px solid #e6e6e1; padding: 0 12px 0 22px }
+.bar button { min-width: 44px; color: #555650 }
+.preview { display: flex; flex-direction: column }
+.canvas {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  flex: 1;
+  min-height: 295px;
+  padding: 48px 24px;
+  background: radial-gradient(#d9d9d3 .9px, transparent 1px) center / 18px 18px;
+  border-radius: 0 0 15px 15px;
+}
+.dark { background-color: #242523; background-image: radial-gradient(#454644 .9px, transparent 1px); color: white }
+small { position: absolute; bottom: 14px; font-weight: 500 }
+.fields { display: grid; gap: 18px; padding: 20px 22px; font-size: .875rem; font-weight: 550 }
+input[type=text] { display: block; margin-top: 7px; padding: 0 12px; height: 44px; width: 100%; border-radius: 8px; border: 1px solid #d7d7d0; font-weight: 400; font-size: 1rem }
+fieldset { padding: 0; border: 0; margin: 0; min-width: 0 }
+legend { padding: 0; margin-bottom: 7px }
+fieldset div { display: flex }
+fieldset label { position: relative; display: grid; place-items: center; cursor: pointer }
+input[type=radio] { position: absolute; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer }
+.sizes { background: #f1f1ee; border-radius: 10px; padding: 4px }
+.sizes label { flex: 1; min-height: 37px; border-radius: 7px; font-size: .83rem }
+.sizes label:has(:checked) { background: white; box-shadow: 0 1px 4px #0002 }
+.tones { gap: 12px; color: white }
+.tones label { width: 36px; height: 36px; border-radius: 50% }
+.orange { background: #bc380e }
+.blue { background: #2855ca }
+.green { background: #087355 }
+.disabled { border-top: 1px solid #e6e6e1; padding-top: 16px; cursor: pointer }
+.disabled input { width: 21px; height: 21px; margin: 0; accent-color: #22231f; cursor: pointer }
+.code { grid-column: 1/-1; color: #f7f7f4; background: #222321; border-color: transparent }
+.code .bar { border-color: #ffffff24 }
+.code button { color: inherit; padding: 0 12px; font-size: .84rem }
+.code button:hover { background: #ffffff12 }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 20px 24px; margin: 0; font-size: .93rem }
+.tag { color: #ff986a }
+.string { color: #b7dfab }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 14px }
+  .picker { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 14px }
+  .picker button { padding: 0 4px; font-size: .875rem }
+  .canvas { min-height: 190px }
+  .fields { padding: 16px }
+  header > div { height: 62px }
+}

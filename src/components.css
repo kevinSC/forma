@@ -1,0 +1,67 @@
+.forma {
+  --ink: #bc380e;
+  font: 600 1rem/1.45 system-ui, sans-serif;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.forma[data-tone="blue"] { --ink: #2855ca }
+.forma[data-tone="green"] { --ink: #087355 }
+.forma[data-size="sm"] { font-size: .875rem }
+.forma[data-size="lg"] { font-size: 1.25rem }
+.forma svg { flex: none }
+.forma.action, .forma.choice, .forma summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .8em;
+  min-height: 44px;
+  cursor: pointer;
+}
+.forma.action {
+  border: 0;
+  border-radius: .65em;
+  background: var(--ink);
+  color: white;
+  padding: .85em 1.45em;
+  box-shadow: inset 0 1px 0 #ffffff40, 0 3px 5px #22150220;
+}
+.forma.action:hover:enabled { filter: brightness(.9) }
+.forma.action:active:enabled { transform: translateY(1px) }
+.forma.action:disabled, .forma.choice:has(:disabled) { opacity: .55; cursor: not-allowed }
+.forma.choice { position: relative }
+.forma.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit }
+.forma.choice span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: .35em;
+  background: #68696d;
+  color: white;
+}
+.forma.choice input:checked + span { background: var(--ink) }
+.forma.choice input:not(:checked) + span svg { visibility: hidden }
+.forma.choice [role=switch] + span { width: 2.6em; border-radius: 2em; justify-items: start }
+.forma.choice [role=switch] + span::before {
+  content: "";
+  width: 1.1em;
+  height: 1.1em;
+  margin: .15em;
+  background: white;
+  border-radius: 50%;
+}
+.forma.choice [role=switch]:checked + span { justify-items: end }
+.forma.action:focus-visible, .forma summary:focus-visible, .forma.choice input:focus-visible + span {
+  outline: 3px solid #6387ff;
+  outline-offset: 4px;
+}
+.forma.disclosure { width: 20em; background: white; color: #232323; border-radius: .6em; border: 1px solid #ccc }
+.forma summary { display: flex; justify-content: space-between; padding: .7em 1em; color: var(--ink) }
+.forma summary::-webkit-details-marker { display: none }
+.forma[open] summary svg { transform: rotate(180deg) }
+.forma.disclosure div { padding: 0 1em 1em; font-weight: 400 }
+@media (forced-colors: active) {
+  .forma.choice span { forced-color-adjust: none }
+  .forma.action { border: 1px solid }
+}
